@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/playwright:v1.52.0-jammy
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+
+ENV CI=true
+ENV AUTH_SECRET=playwright-secret-for-local-tests
+ENV AUTH_TRUST_HOST=true
+ENV AUTH_URL=http://127.0.0.1:3000
+ENV NEXT_PUBLIC_E2E_BYPASS_AUTH=true
+
+CMD ["npm", "run", "test:e2e"]
